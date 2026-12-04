@@ -871,9 +871,8 @@ fn one_daemon_per_network_namespace() {
     let unit = ok(
         "workstation",
         As::Alice,
-        "systemctl --user reset-failed uta-setpriv 2>/dev/null; \
-         systemctl --user start uta-setpriv; sleep 2; \
-         systemctl --user show -p ActiveState -p NRestarts uta-setpriv",
+        "systemctl --user reset-failed uta-setpriv 2>/dev/null; systemctl --user start \
+         uta-setpriv; sleep 2; systemctl --user show -p ActiveState -p NRestarts uta-setpriv",
     );
     assert_eq!(unit, "NRestarts=0\nActiveState=inactive");
     assert_eq!(seen("workstation", As::Alice, ORIGIN), RELAY);
