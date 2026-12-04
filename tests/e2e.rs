@@ -866,6 +866,16 @@ fn one_daemon_per_network_namespace() {
     );
     assert!(!second.status.success());
     assert!(String::from_utf8_lossy(&second.stderr).contains("a uta daemon is running"));
+    // A user unit that finds another daemon, such as a system one, stops
+    // without failing or restarting.
+    let unit = ok(
+        "workstation",
+        As::Alice,
+        "systemctl --user reset-failed uta-setpriv 2>/dev/null; \
+         systemctl --user start uta-setpriv; sleep 2; \
+         systemctl --user show -p ActiveState -p NRestarts uta-setpriv",
+    );
+    assert_eq!(unit, "NRestarts=0\nActiveState=inactive");
     assert_eq!(seen("workstation", As::Alice, ORIGIN), RELAY);
     stop_workstation();
 }

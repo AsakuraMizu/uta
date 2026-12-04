@@ -4,6 +4,9 @@ Description=uta transparent proxy
 [Service]
 # uta reports readiness once traffic is captured.
 Type=notify
+# Removes what a killed uta left behind; fails, which skips the unit, when another uta, such as
+# a system one, is running.
+ExecCondition=%h/.local/bin/uta cleanup
 # uta takes the two capabilities it needs from its file, given once with
 # `sudo setcap cap_net_admin,cap_net_bind_service=p ~/.local/bin/uta`, and passes them to sing-box.
 ExecStart=%h/.local/bin/uta daemon --config %E/uta/uta.toml --rules %E/uta/rules --runtime-dir %t/uta
